@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.container {
+    background: #fff;
+    padding: 25px;
+    border-radius: 22px;
+    width: 92%;
+    max-width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+h1 {
+    color: #ff3b6f;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#startBtn {
+    background: #ff3b6f;
+    color: white;
+}
+
+#acceptBtn {
+    background: #4CAF50;
+    color: white;
+}
+
+#rejectBtn {
+    background: #ff5252;
+    color: white;
+    position: absolute;
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    font-size: 15px;
+    color: #333;
+    min-height: 150px;
+}
+
+.gif {
+    width: 100%;
+    border-radius: 16px;
+    margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music (autoplay workaround) -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/oKxuiw3iMBE?autoplay=1&loop=1&playlist=oKxuiw3iMBE"
+frameborder="0" allow="autoplay">
+</iframe>
+
+<div class="container">
+    <h1>🌹 Happy Rose Day 🌹</h1>
+
+    <button id="startBtn">See what Ayush wants to say to you 💌</button>
+
+    <div id="content" class="hidden">
+        <p class="message" id="typingText"></p>
+
+        <img class="gif" src="https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif">
+
+        <div>
+            <button id="acceptBtn">Accept Rose 🌹</button>
+            <button id="rejectBtn">Reject Rose 😏</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const content = document.getElementById("content");
+const typingText = document.getElementById("typingText");
+const acceptBtn = document.getElementById("acceptBtn");
+const rejectBtn = document.getElementById("rejectBtn");
+
+const message = 
+`Happy Rose Day my love 🌹❤️
+
+From the moment you came into my life,
+everything started blooming 🌸
+
+You are the heartbeat of my heart 💓
+the shine to my stars ✨
+the calm to my chaos 🫶
+
+I love you soooo much my panda 🐼❤️
+More than words, more than roses,
+more than yesterday and less than tomorrow 💖
+
+So tell me… will you take this rose? 🌹`;
+
+let index = 0;
+
+startBtn.onclick = () => {
+    content.classList.remove("hidden");
+    startBtn.style.display = "none";
+    typeEffect();
+};
+
+function typeEffect() {
+    if (index < message.length) {
+        typingText.innerHTML += message.charAt(index);
+        index++;
+        setTimeout(typeEffect, 40);
+    }
+}
+
+acceptBtn.onclick = () => {
+    content.innerHTML = `
+        <h1>🥹🌹 AWWWWW 🌹🥹</h1>
+        <p class="message">
+            I love you sooo sooo sooo much 😭❤️<br><br>
+            I knew it… I JUST KNEW<br>
+            you’d take my rose 🌹✨
+        </p>
+        <img class="gif" src="https://media.giphy.com/media/l0MYyDa8S9ghzNebm/giphy.gif">
+    `;
+};
+
+rejectBtn.onmouseover = () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    rejectBtn.style.left = x + "px";
+    rejectBtn.style.top = y + "px";
+};
+</script>
+
+</body>
+</html>
